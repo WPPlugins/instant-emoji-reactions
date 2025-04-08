@@ -1,8 +1,8 @@
 === Instant Emoji Reactions ===
 Contributors: usamakhalid14
-Tags: emoji, reactions, ajax, post reactions, custom post types
-Tested up to: 6.7.2
-Stable tag: 1.0.0
+Tags: emoji reactions, post reactions, ajax reactions, emoji feedback, reaction buttons
+Tested up to: 6.8
+Stable tag: 1.0.1
 License: GPL-2.0+
 License URI: https://opensource.org/licenses/GPL-2.0
 Text Domain: instant-emoji-reactions
@@ -11,16 +11,20 @@ Add emoji reactions to posts and custom post types on your WordPress site, enabl
 
 == Description ==
 
-Add emoji reactions to posts and custom post types, allowing both logged-in and guest users to react. The plugin allows users to express their feelings using emojis such as Agree, Disagree, Angry, Love, and Laugh, and it stores the reactions for each post type.
+Add emoji reactions to posts and custom post types, allowing both logged-in and guest users to express their feelings. This plugin enables users to engage with your content using fun and expressive emojis such as Agree, Disagree, Angry, Love, and Laugh. Reactions are stored for each post, providing valuable feedback and interaction metrics. Perfect for blogs, forums, and community-driven websites!
 
 == Installation ==
 
-1. Upload the `emoji-reactions` folder to the `/wp-content/plugins/` directory.
+1. Upload the `instant-emoji-reactions` folder to the `/wp-content/plugins/` directory.
 2. Activate the plugin through the 'Plugins' menu in WordPress.
 3. Use the `[instant_emoji_reactions]` shortcode in your posts or pages to display the reactions.
-4. You can manage the emoji reactions via the plugin settings in the WordPress dashboard.
+4. Customize the emoji reactions and manage settings via the plugin settings page in the WordPress dashboard.
 
 == Changelog ==
+
+= 1.0.1 =
+* Added new FAQs to provide better guidance for users.
+* Updated plugin tags for better version control.
 
 = 1.0.0 =
 * Initial release.
@@ -32,15 +36,43 @@ Add emoji reactions to posts and custom post types, allowing both logged-in and 
 
 = How do I use the plugin? =
 
-Simply activate the plugin, and use the `[instant_emoji_reactions]` shortcode in any post or page where you want the reactions to appear.
+Simply activate the plugin, and use the [instant_emoji_reactions] shortcode in any post or page where you want the reactions to appear.
 
 = Can I customize the emoji reactions? =
 
-Yes, you can customize the emoji reactions in the plugin's settings page.
+Yes, you can customize the emoji reactions in the plugin's settings page. You can choose which emojis to display and configure their behavior.
 
 = Can guest users react to posts? =
 
-Yes, guest users can react to posts without needing to log in. The plugin stores their reactions under the dynamic user ID which plugin generates and store in cookie.
+Yes, guest users can react to posts without needing to log in. The plugin stores their reactions under a dynamic user ID, which is generated and stored in a cookie.
+
+= How do I use the shortcode in custom pages or templates to show the reactions? =
+
+You can use the `do_shortcode()` function in your PHP code to display the reactions in custom pages or templates.
+
+= Does the plugin work with Gutenberg or other page builders? =
+
+Yes, the plugin is compatible with Gutenberg and most popular page builders. You can add the shortcode using a shortcode block or widget.
+
+= Can I use the reactions on any page, post, or custom post type? =
+
+Yes, you can use the reactions on any page, post, or custom post type. Simply add the [instant_emoji_reactions] shortcode to the content or use the do_shortcode() function in your template files.
+
+= Are the reactions stored permanently? =
+
+Yes, the reactions are stored permanently in the database for each post. Guest reactions are tied to a dynamic user ID stored in a cookie, while logged-in users' reactions are tied to their user accounts.
+
+= Can I change the position of the reactions on the page? =
+
+Yes, you can control the position of the reactions by placing the shortcode [instant_emoji_reactions] in your desired location within the post or page content. For more advanced positioning, you can use the do_shortcode() function in your theme templates.
+
+= Is the plugin compatible with caching plugins? =
+
+Yes, the plugin is compatible with most caching plugins. However, if you notice any issues with reactions not updating correctly, you may need to exclude the reactions section from caching or configure your caching plugin to handle dynamic content properly.
+
+= Can I use this plugin with other reaction or rating plugins? =
+
+While it’s technically possible to use this plugin alongside other reaction or rating plugins, we recommend testing for conflicts. Some plugins may override each other’s styles or functionality.
 
 == Screenshots ==
 
@@ -51,6 +83,9 @@ Yes, guest users can react to posts without needing to log in. The plugin stores
 
 = 1.0.0 =
 * Initial release of the Instant Emoji Reactions plugin.
+
+= 1.0.1 =
+* Added new FAQs to provide better guidance for users and updated plugin tags for better version control.
 
 == License ==
 
