@@ -3,7 +3,7 @@
 Plugin Name: Instant Emoji Reactions
 Plugin URI: https://profiles.wordpress.org/usamakhalid14/
 Description: Add emoji reactions to posts and custom post types, allowing both logged-in and guest users to react.
-Version: 1.0.1
+Version: 1.0.2
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Usama Khalid
