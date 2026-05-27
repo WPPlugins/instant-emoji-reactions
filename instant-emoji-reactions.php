@@ -2,8 +2,8 @@
 /*
 Plugin Name: Instant Emoji Reactions
 Plugin URI: https://profiles.wordpress.org/usamakhalid14/
-Description: Add emoji reactions to posts and custom post types, allowing both logged-in and guest users to react.
-Version: 1.0.3
+Description: Add emoji reactions to posts, WooCommerce products, and custom post types, allowing both logged-in and guest users to react.
+Version: 1.0.4
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Usama Khalid
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('INSTANT_EMOJI_REACTIONS_VERSION', '1.0');
+define('INSTANT_EMOJI_REACTIONS_VERSION', '1.0.4');
 
 // Enqueue scripts for AJAX
 add_action('wp_enqueue_scripts', 'instant_emoji_reactions_enqueue_assets');
@@ -197,9 +197,9 @@ function instant_emoji_reactions_settings_page() {
         <!-- Instructions for using the shortcode -->
         <div class="emoji-reactions-instructions">
             <h2>How to Use Emoji Reactions on Your Website</h2>
-            <p>To display emoji reactions on any post or custom post type, simply add the following shortcode to the content of your post, page, or widget:</p>
+            <p>To display emoji reactions on any post, WooCommerce product, or custom post type, simply add the following shortcode to the content of your post, page, product description, or widget:</p>
             <pre>[instant_emoji_reactions]</pre>
-            <p>This shortcode will display the emoji reactions below the content of the post, allowing both logged-in users and guests to react.</p>
+            <p>This shortcode will display the emoji reactions at the location you choose, allowing both logged-in users and guests to react.</p>
         </div>
 
         <!-- Video Tutorial Section -->
@@ -228,4 +228,75 @@ function instant_emoji_reactions_generate_guest_id() {
         }
     }
     return null;
+}
+
+/* ========================================
+   WRITE REVIEW ADMIN NOTICE SECTION
+   ========================================
+   Displays a dismissible admin notice on the plugin settings page
+   asking users to write a review on WordPress.org. The notice will
+   reappear every 30 days if dismissed, helping to encourage ongoing
+   user support and plugin visibility.
+   ======================================== */
+// Display the review notice on the plugin settings page
+add_action('admin_notices', 'instant_emoji_reactions_write_review_notice');
+function instant_emoji_reactions_write_review_notice() {
+    // Check if user has dismissed this notice
+    $last_dismissed = get_user_meta(get_current_user_id(), 'instant_emoji_reactions_review_notice_dismissed', true);
+    
+    if ($last_dismissed) {
+        // If dismissed, check if 30 days have passed
+        $days_passed = (time() - intval($last_dismissed)) / (60 * 60 * 24);
+        if ($days_passed < 30) {
+            return; // Less than 30 days have passed, don't show
+        }
+        // 30 days have passed, show the notice again
+    }
+
+    // Only show on our plugin's settings page
+    $screen = get_current_screen();
+    if (!$screen || $screen->id !== 'toplevel_page_instant-emoji-reaction-settings') {
+        return;
+    }
+
+    ?>
+    <div class="notice notice-info is-dismissible instant-emoji-reactions-notice" data-notice="review">
+        <p>
+            <strong>Help Us Grow! 🚀</strong><br>
+            If you're enjoying the <strong>Instant Emoji Reactions</strong> plugin, we'd love your support! 
+            <a href="https://wordpress.org/support/plugin/instant-emoji-reactions/reviews/#new-post" target="_blank" rel="noopener noreferrer">Write a review</a> 
+            on WordPress.org to help other users discover this amazing plugin.
+        </p>
+    </div>
+    <?php
+}
+
+// Enqueue script and admin styles for dismissing the notice
+add_action('admin_enqueue_scripts', 'instant_emoji_reactions_admin_enqueue');
+function instant_emoji_reactions_admin_enqueue() {
+    $screen = get_current_screen();
+    if (!$screen || $screen->id !== 'toplevel_page_instant-emoji-reaction-settings') {
+        return;
+    }
+
+    wp_enqueue_style('instant-emoji-reactions-admin', plugin_dir_url(__FILE__) . 'css/admin-notice.css', [], INSTANT_EMOJI_REACTIONS_VERSION);
+    wp_enqueue_script('instant-emoji-reactions-admin', plugin_dir_url(__FILE__) . 'js/admin-notice.js', ['jquery'], INSTANT_EMOJI_REACTIONS_VERSION, true);
+    wp_localize_script('instant-emoji-reactions-admin', 'instantEmojiAdmin', [
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'nonce' => wp_create_nonce('instant_emoji_reactions_admin_nonce')
+    ]);
+}
+
+// AJAX handler to dismiss the review notice
+add_action('wp_ajax_dismiss_instant_emoji_reactions_notice', 'instant_emoji_reactions_dismiss_notice');
+function instant_emoji_reactions_dismiss_notice() {
+    // Verify nonce
+    if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'instant_emoji_reactions_admin_nonce')) {
+        wp_send_json_error('Invalid nonce');
+        return;
+    }
+
+    // Store the dismissal timestamp in user meta
+    update_user_meta(get_current_user_id(), 'instant_emoji_reactions_review_notice_dismissed', time());
+    wp_send_json_success('Notice dismissed');
 }

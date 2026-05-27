@@ -1,0 +1,18 @@
+.instant-emoji-reactions-notice {
+    border-left: 4px solid #0073aa;
+}
+
+.instant-emoji-reactions-notice p {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.instant-emoji-reactions-notice a {
+    color: #0073aa;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.instant-emoji-reactions-notice a:hover {
+    text-decoration: underline;
+}
