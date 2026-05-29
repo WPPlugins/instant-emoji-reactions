@@ -3,7 +3,7 @@
 Plugin Name: Instant Emoji Reactions
 Plugin URI: https://profiles.wordpress.org/usamakhalid14/
 Description: Add emoji reactions to posts, WooCommerce products, and custom post types, allowing both logged-in and guest users to react.
-Version: 1.0.4
+Version: 1.1.0
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Usama Khalid
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('INSTANT_EMOJI_REACTIONS_VERSION', '1.0.4');
+define('INSTANT_EMOJI_REACTIONS_VERSION', '1.1.0');
 
 // Enqueue scripts for AJAX
 add_action('wp_enqueue_scripts', 'instant_emoji_reactions_enqueue_assets');
@@ -167,7 +167,7 @@ function instant_emoji_reactions_settings_page() {
         echo '<div class="updated"><p>Emojis updated successfully!</p></div>';
     }
 
-    $reaction_options = ['😀', '😍', '😢', '😡', '👍', '👎', '😂', '👏', '🎉', '🙏', '❤️', '🎈'];
+    $reaction_options = ['😀', '😍', '😢', '😡', '👍', '👎', '😊', '😄', '😆', '🤔', '🎉', '🙏', '❤️', '💯', '🙌', '😎', '🤩', '😇', '😮', '🥳', '🤗', '💕', '🔥', '👏', '🥰', '🤝', '😂', '✨', '🎈', '🌟'];
     $reactions = get_option('instant_emoji_reactions', ['😀', '😍', '😢', '😡', '👍', '👎']);
 
     ?>

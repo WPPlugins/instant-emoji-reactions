@@ -2,7 +2,7 @@
 Contributors: usamakhalid14
 Tags: emoji reactions, post reactions, ajax reactions, emoji feedback, reaction buttons
 Tested up to: 7.0
-Stable tag: 1.0.4
+Stable tag: 1.1.0
 License: GPL-2.0+
 License URI: https://opensource.org/licenses/GPL-2.0
 Text Domain: instant-emoji-reactions
@@ -13,6 +13,26 @@ Add emoji reactions to posts, WooCommerce products, and custom post types, allow
 
 Add emoji reactions to posts, WooCommerce products, and custom post types, allowing both logged-in and guest users to express their feelings. This plugin enables users to engage with your content using fun and expressive emojis such as Agree, Disagree, Angry, Love, and Laugh. Reactions are stored for each post or product, providing valuable feedback and interaction metrics. Perfect for blogs, storefronts, and community-driven websites!
 
+= Core Capabilities =
+
+* Add emoji-based reactions to posts, pages, WooCommerce products, and custom post types
+* Support for both registered users and guest visitors
+* Real-time reaction updates powered by AJAX
+* No page refresh required for interaction
+* Lightweight structure designed for smooth site performance
+* Fully responsive behavior across all devices
+* Easy-to-use admin panel for managing settings and reactions
+* Define and manage which emoji reactions are available on your site
+* Control where reaction elements appear across content types
+
+= Performance, Integration & Compatibility =
+
+* Seamless integration with WooCommerce product pages for enhanced engagement
+* Built with secure coding practices and WordPress standards
+* Optimized for speed and efficient resource usage
+* Compatible with modern WordPress themes and the latest WordPress versions
+* Mobile-friendly interface ensuring consistent experience on all screen sizes
+
 == Installation ==
 
 1. Upload the `instant-emoji-reactions` folder to the `/wp-content/plugins/` directory.
@@ -21,6 +41,9 @@ Add emoji reactions to posts, WooCommerce products, and custom post types, allow
 4. Customize the emoji reactions and manage settings via the plugin settings page in the WordPress dashboard.
 
 == Changelog ==
+
+= 1.1.0 =
+* Added support for more emoji reactions.
 
 = 1.0.4 =
 * Added WooCommerce product reactions support.
