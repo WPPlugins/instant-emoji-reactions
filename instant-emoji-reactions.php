@@ -2,8 +2,8 @@
 /*
 Plugin Name: Instant Emoji Reactions
 Plugin URI: https://profiles.wordpress.org/usamakhalid14/
-Description: Add emoji reactions to posts, WooCommerce products, and custom post types, allowing both logged-in and guest users to react.
-Version: 1.1.0
+Description: Add emoji reactions to posts, WooCommerce products, and custom post types with built-in analytics for reaction trends and top-performing content.
+Version: 1.2.0
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Usama Khalid
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('INSTANT_EMOJI_REACTIONS_VERSION', '1.1.0');
+define('INSTANT_EMOJI_REACTIONS_VERSION', '1.2.0');
 
 // Enqueue scripts for AJAX
 add_action('wp_enqueue_scripts', 'instant_emoji_reactions_enqueue_assets');
@@ -111,6 +111,9 @@ function instant_emoji_reactions_store_reaction() {
     $reaction_meta[$user_id] = $reaction_id;
     update_post_meta($post_id, '_emoji_reactions', $reaction_meta);
 
+    // Clear cached analytics transient so admin counts update quickly
+    delete_transient('ier_posts_data');
+
     // Calculate reaction counts
     $reactions = get_option('instant_emoji_reactions', ['😀', '😍', '😢', '😡', '👍', '👎']);
     $reaction_counts = [];
@@ -143,13 +146,25 @@ function instant_emoji_reactions_menu() {
         'dashicons-smiley',
         20
     );
+    // Analytics submenu (free limited analytics)
+    add_submenu_page(
+        'instant-emoji-reaction-settings',
+        'Emoji Reactions Analytics',
+        'Reactions Analytics',
+        'manage_options',
+        'instant-emoji-reaction-analytics',
+        'instant_emoji_reactions_analytics_page'
+    );
 }
 
-// Add settings link to the plugin action links
-add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'instant_emoji_reactions_add_settings_link');
-function instant_emoji_reactions_add_settings_link($links) {
+// Add plugin action links (Settings + Rate Us)
+add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'instant_emoji_reactions_add_action_links');
+function instant_emoji_reactions_add_action_links($links) {
     $settings_link = '<a href="admin.php?page=instant-emoji-reaction-settings">Settings</a>';
-    array_unshift($links, $settings_link);
+    $rate_us_link = '<a href="https://wordpress.org/support/plugin/instant-emoji-reactions/reviews/#new-post" target="_blank" rel="noopener noreferrer">Rate Us</a>';
+
+    array_unshift($links, $rate_us_link, $settings_link);
+
     return $links;
 }
 
@@ -238,6 +253,24 @@ function instant_emoji_reactions_generate_guest_id() {
    reappear every 30 days if dismissed, helping to encourage ongoing
    user support and plugin visibility.
    ======================================== */
+function instant_emoji_reactions_is_allowed_notice_page() {
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+    $screen_id = $screen ? $screen->id : '';
+
+    $allowed_pages = [
+        'instant-emoji-reaction-settings',
+        'instant-emoji-reaction-analytics',
+    ];
+
+    $allowed_screen_ids = [
+        'toplevel_page_instant-emoji-reaction-settings',
+        'instant-emoji-reaction-settings_page_instant-emoji-reaction-analytics',
+    ];
+
+    return in_array($page, $allowed_pages, true) || in_array($screen_id, $allowed_screen_ids, true);
+}
+
 // Display the review notice on the plugin settings page
 add_action('admin_notices', 'instant_emoji_reactions_write_review_notice');
 function instant_emoji_reactions_write_review_notice() {
@@ -245,17 +278,15 @@ function instant_emoji_reactions_write_review_notice() {
     $last_dismissed = get_user_meta(get_current_user_id(), 'instant_emoji_reactions_review_notice_dismissed', true);
     
     if ($last_dismissed) {
-        // If dismissed, check if 30 days have passed
+        // If dismissed, check if 15 days have passed
         $days_passed = (time() - intval($last_dismissed)) / (60 * 60 * 24);
-        if ($days_passed < 30) {
-            return; // Less than 30 days have passed, don't show
+        if ($days_passed < 15) {
+            return; // Less than 15 days have passed, don't show
         }
-        // 30 days have passed, show the notice again
+        // 15 days have passed, show the notice again
     }
 
-    // Only show on our plugin's settings page
-    $screen = get_current_screen();
-    if (!$screen || $screen->id !== 'toplevel_page_instant-emoji-reaction-settings') {
+    if (!instant_emoji_reactions_is_allowed_notice_page()) {
         return;
     }
 
@@ -274,8 +305,7 @@ function instant_emoji_reactions_write_review_notice() {
 // Enqueue script and admin styles for dismissing the notice
 add_action('admin_enqueue_scripts', 'instant_emoji_reactions_admin_enqueue');
 function instant_emoji_reactions_admin_enqueue() {
-    $screen = get_current_screen();
-    if (!$screen || $screen->id !== 'toplevel_page_instant-emoji-reaction-settings') {
+    if (!instant_emoji_reactions_is_allowed_notice_page()) {
         return;
     }
 
@@ -299,4 +329,151 @@ function instant_emoji_reactions_dismiss_notice() {
     // Store the dismissal timestamp in user meta
     update_user_meta(get_current_user_id(), 'instant_emoji_reactions_review_notice_dismissed', time());
     wp_send_json_success('Notice dismissed');
+}
+
+// Analytics admin page (free, limited)
+function instant_emoji_reactions_analytics_page() {
+    $posts_data = instant_emoji_reactions_get_posts_data();
+
+    // Per-post totals ordered by post ID descending, with a maximum of 10 rows.
+    usort($posts_data, function($a, $b) {
+        return $b['id'] - $a['id'];
+    });
+    $per_post_rows = array_slice($posts_data, 0, 10);
+
+    // Top posts ordered by total reactions descending, with a maximum of 5 rows.
+    $top_posts = $posts_data;
+    usort($top_posts, function($a, $b) {
+        return $b['total'] - $a['total'];
+    });
+    $top_posts = array_slice($top_posts, 0, 5);
+
+    $site_total = 0;
+    $emoji_site_counts = [];
+    foreach ($posts_data as $p) {
+        $site_total += $p['total'];
+        foreach ($p['breakdown'] as $rid => $c) {
+            if (! isset($emoji_site_counts[$rid])) $emoji_site_counts[$rid] = 0;
+            $emoji_site_counts[$rid] += $c;
+        }
+    }
+
+    ?>
+    <div class="wrap">
+        <h1 class="wp-heading-inline">Emoji Reactions Analytics</h1>
+        <a href="https://wordpress.org/support/plugin/instant-emoji-reactions/reviews/#new-post"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="page-title-action">
+                ⭐ Leave a Review
+        </a>
+        <hr class="wp-header-end">
+
+        <h2>Summary</h2>
+        <div style="display:flex;gap:20px;margin-bottom:12px;">
+            <div style="border:1px solid #ddd;background:#fff;padding: 15px 20px;border-radius: 20px;text-align: center;">
+                <h3>Total Reactions</h3>
+                <p style="font-size:20px;"><strong><?php echo intval($site_total); ?></strong></p>
+                <p>Across the entire website</p>
+            </div>
+            <div style="border:1px solid #ddd;background:#fff;padding: 15px 20px;border-radius: 20px;text-align: center;">
+                <h3>Tracked Posts</h3>
+                <p style="font-size:20px;"><strong><?php echo intval(count($posts_data)); ?></strong></p>
+                <p>Across the entire website</p>
+            </div>
+        </div>
+
+        <h2 style="margin-top:24px;">Popular Items <span style=" font-size: 10px; color: gray; ">(Limited to 5 items on Free plan)</span></h2>
+        <table class="widefat" style="margin-top:12px;" id="ier_top_posts_table">
+            <thead>
+                <tr>
+                    <th>Post Title</th>
+                    <th>Post URL</th>
+                    <th style="width:120px;text-align:right;">Reactions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($top_posts as $index => $p) : ?>
+                    <tr style="background-color: <?php echo $index % 2 === 0 ? '#f9f9f9' : '#ffffff'; ?>;">
+                        <td><?php echo esc_html($p['title']); ?></td>
+                        <td><a href="<?php echo esc_url($p['permalink']); ?>" target="_blank"><?php echo esc_html($p['permalink']); ?></a></td>
+                        <td style="text-align:right;"><?php echo intval($p['total']); ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+
+        <h2 style="margin-top:24px;">Recent Item Reactions <span style=" font-size: 10px; color: gray; ">(Limited to 10 items on Free plan)</span></h2>
+        <table class="widefat" style="margin-top:12px;">
+            <thead>
+                <tr>
+                    <th>Post Title</th>
+                    <th>Post URL</th>
+                    <th style="width:120px;text-align:right;">Reactions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($per_post_rows as $index => $p) : ?>
+                    <tr style="background-color: <?php echo $index % 2 === 0 ? '#f9f9f9' : '#ffffff'; ?>;">
+                        <td><?php echo esc_html($p['title']); ?></td>
+                        <td><a href="<?php echo esc_url($p['permalink']); ?>" target="_blank"><?php echo esc_html($p['permalink']); ?></a></td>
+                        <td style="text-align:right;"><?php echo intval($p['total']); ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+
+    </div>
+
+    <?php
+}
+
+// Helper: gather posts data with totals and breakdowns
+function instant_emoji_reactions_get_posts_data() {
+    // Use a short transient cache to avoid heavy repeated queries on large sites
+    $cached = get_transient('ier_posts_data');
+    if ($cached !== false) {
+        return $cached;
+    }
+
+    $posts = get_posts([
+        'post_type' => 'any',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'meta_key' => '_emoji_reactions'
+    ]);
+
+    $reaction_options = get_option('instant_emoji_reactions', ['😀', '😍', '😢', '😡', '👍', '👎']);
+    $posts_data = [];
+
+    foreach ($posts as $post) {
+        $meta = get_post_meta($post->ID, '_emoji_reactions', true);
+        if (!is_array($meta)) continue;
+        $counts = [];
+        $total = 0;
+        foreach ($meta as $user => $reaction) {
+            // Support both scalar and array entry formats
+            if (is_array($reaction)) {
+                $rid = isset($reaction['reaction']) ? $reaction['reaction'] : (is_numeric($reaction[0]) ? $reaction[0] : null);
+            } else {
+                $rid = $reaction;
+            }
+            if (!$rid) continue;
+            if (!isset($counts[$rid])) $counts[$rid] = 0;
+            $counts[$rid]++;
+            $total++;
+        }
+
+        $posts_data[] = [
+            'id' => $post->ID,
+            'title' => get_the_title($post),
+            'permalink' => get_permalink($post),
+            'total' => $total,
+            'breakdown' => $counts
+        ];
+    }
+
+    // Cache results for 5 minutes
+    set_transient('ier_posts_data', $posts_data, 5 * MINUTE_IN_SECONDS);
+    return $posts_data;
 }

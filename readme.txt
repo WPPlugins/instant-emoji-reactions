@@ -2,16 +2,16 @@
 Contributors: usamakhalid14
 Tags: emoji reactions, post reactions, ajax reactions, emoji feedback, reaction buttons
 Tested up to: 7.0
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0+
 License URI: https://opensource.org/licenses/GPL-2.0
 Text Domain: instant-emoji-reactions
 
-Add emoji reactions to posts, WooCommerce products, and custom post types, allowing both logged-in and guest users to express their feelings.
+Add emoji reactions to posts, WooCommerce products, and custom post types with built-in analytics for reaction trends and top-performing content.
 
 == Description ==
 
-Add emoji reactions to posts, WooCommerce products, and custom post types, allowing both logged-in and guest users to express their feelings. This plugin enables users to engage with your content using fun and expressive emojis such as Agree, Disagree, Angry, Love, and Laugh. Reactions are stored for each post or product, providing valuable feedback and interaction metrics. Perfect for blogs, storefronts, and community-driven websites!
+Add emoji reactions to posts, WooCommerce products, and custom post types, allowing both logged-in and guest users to express their feelings. This plugin enables users to engage with your content using fun and expressive emojis such as Agree, Disagree, Angry, Love, and Laugh. Reactions are stored for each post or product, providing valuable feedback and interaction metrics, and the admin analytics page helps you review top reactions and recent activity. Perfect for blogs, storefronts, and community-driven websites!
 
 = Core Capabilities =
 
@@ -24,6 +24,12 @@ Add emoji reactions to posts, WooCommerce products, and custom post types, allow
 * Easy-to-use admin panel for managing settings and reactions
 * Define and manage which emoji reactions are available on your site
 * Control where reaction elements appear across content types
+
+= Analytics Feature =
+
+* View total reactions and tracked posts from the admin dashboard
+* Review popular items and recent reaction activity
+* Gain quick insights into which content is resonating with your audience
 
 = Performance, Integration & Compatibility =
 
@@ -41,6 +47,10 @@ Add emoji reactions to posts, WooCommerce products, and custom post types, allow
 4. Customize the emoji reactions and manage settings via the plugin settings page in the WordPress dashboard.
 
 == Changelog ==
+
+= 1.2.0 =
+* Added analytics page for total reactions, tracked posts, and top-performing content.
+* Improved admin dashboard experience for reaction insights.
 
 = 1.1.0 =
 * Added support for more emoji reactions.
@@ -110,12 +120,21 @@ Yes, the plugin is compatible with most caching plugins. However, if you notice 
 
 While it’s technically possible to use this plugin alongside other reaction or rating plugins, we recommend testing for conflicts. Some plugins may override each other’s styles or functionality.
 
+= Does the plugin include analytics for reaction trends? =
+
+Yes. The built-in analytics are lightweight and designed to give you quick insights such as total reactions, tracked posts, and top-performing content without adding heavy overhead to your site.
+
+= Is advanced analytics available in a premium version? =
+
+The free plugin includes lightweight analytics for basic reporting. If you need deeper reports, advanced charts, filters, or more detailed performance insights, a premium version can provide those enhanced analytics features.
+
 == Screenshots ==
 
 1. Screenshot 1: Example of emoji reactions displayed under a blog post.
 2. Screenshot 2: Example of emoji reactions displayed under a product description.
 3. Screenshot 3: Example of emoji reactions displayed under a product short description.
 4. Screenshot 4: Plugin settings page in the WordPress dashboard.
+5. Screenshot 5: Plugin analytics page in the WordPress dashboard.
 
 == Upgrade Notice ==
 
