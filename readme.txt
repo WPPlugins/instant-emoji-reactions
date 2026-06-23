@@ -2,7 +2,7 @@
 Contributors: usamakhalid14
 Tags: emoji reactions, post reactions, ajax reactions, emoji feedback, reaction buttons
 Tested up to: 7.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPL-2.0+
 License URI: https://opensource.org/licenses/GPL-2.0
 Text Domain: instant-emoji-reactions
@@ -24,16 +24,28 @@ Add emoji reactions to posts, WooCommerce products, and custom post types, allow
 * Easy-to-use admin panel for managing settings and reactions
 * Define and manage which emoji reactions are available on your site
 * Control where reaction elements appear across content types
+* Monitor key analytics directly within the admin dashboard
+* Automatically show reactions without adding a shortcode to every post
 
 = Analytics Feature =
 
 * View total reactions and tracked posts from the admin dashboard
-* Review popular items and recent reaction activity
+* Review popular items ranked by total reactions
 * Gain quick insights into which content is resonating with your audience
+
+= Display Settings =
+
+* Automatically show reactions without adding a shortcode to every post
+* Enable automatic placement per post type (posts, pages, WooCommerce products, and custom post types)
+* Choose whether reactions appear before or after content when using automatic display
+* Manual shortcode placement still works and takes priority on posts where it is already used
 
 = Performance, Integration & Compatibility =
 
 * Seamless integration with WooCommerce product pages for enhanced engagement
+* Automatic display option integrates with `the_content` on singular frontend views for supported post types
+* Smart duplicate prevention skips automatic placement when the shortcode is already present in a post
+* Backward compatible with manual shortcode placement and custom template usage
 * Built with secure coding practices and WordPress standards
 * Optimized for speed and efficient resource usage
 * Compatible with modern WordPress themes and the latest WordPress versions
@@ -43,10 +55,14 @@ Add emoji reactions to posts, WooCommerce products, and custom post types, allow
 
 1. Upload the `instant-emoji-reactions` folder to the `/wp-content/plugins/` directory.
 2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. Use the `[instant_emoji_reactions]` shortcode in your posts, pages, products, or widgets to display the reactions.
-4. Customize the emoji reactions and manage settings via the plugin settings page in the WordPress dashboard.
+3. Display reactions manually with the `[instant_emoji_reactions]` shortcode in posts, pages, products, or widgets — or enable **Display Settings** to automatically show reactions on selected post types.
+4. Customize emoji reactions and configure automatic placement via **Instant Emoji Reactions → Settings** in the WordPress dashboard.
 
 == Changelog ==
+
+= 1.3.0 =
+* Added automatic emoji reactions placement option with post type selection and before/after content positioning support.
+* Improved settings page UI with a dedicated Display Settings section, enhanced layout, and better overall admin experience.
 
 = 1.2.0 =
 * Added analytics page for total reactions, tracked posts, and top-performing content.
@@ -108,9 +124,16 @@ Yes, you can use the reactions on any page, post, product, or custom post type. 
 
 Yes, the reactions are stored permanently in the database for each post. Guest reactions are tied to a dynamic user ID stored in a cookie, while logged-in users' reactions are tied to their user accounts.
 
+= Can I automatically display reactions without using the shortcode on every post? =
+
+Yes. Go to **Instant Emoji Reactions → Settings → Display Settings**, enable **Automatically display reactions**, choose your post types, and select whether reactions appear before or after content. If a post already contains the `[instant_emoji_reactions]` shortcode, automatic placement is skipped for that post so reactions are not duplicated.
+
 = Can I change the position of the reactions on the page? =
 
-Yes, you can control the position of the reactions by placing the shortcode [instant_emoji_reactions] in your desired location within the post, page, product, or widget content. For more advanced positioning, you can use the do_shortcode() function in your theme templates.
+Yes, you can control the position of the reactions in two ways:
+
+1. **Automatic display:** In **Display Settings**, choose **Before Content** or **After Content** when automatic placement is enabled.
+2. **Manual placement:** Place the shortcode `[instant_emoji_reactions]` in your desired location within the post, page, product, or widget content. For more advanced positioning, you can use the `do_shortcode()` function in your theme templates.
 
 = Is the plugin compatible with caching plugins? =
 

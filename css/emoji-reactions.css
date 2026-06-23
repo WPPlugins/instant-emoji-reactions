@@ -9,6 +9,12 @@
     text-align: center;
 }
 
+.emoji-reactions-container .emoji-reaction span.emoji {
+    display: inline-block;
+    font-size: 30px !important;
+    line-height: 1;
+}
+
 .emoji-reactions-container .emoji-reaction span.emoji img {
     width: 40px !important;
     height: 40px !important;
@@ -23,6 +29,10 @@
 }
 
 @media (max-width: 767.98px) {
+    .emoji-reactions-container .emoji-reaction span.emoji {
+        font-size: 25px !important;
+    }
+
     .emoji-reactions-container .emoji-reaction span.emoji img {
         width: 30px !important;
         height: 30px !important;
