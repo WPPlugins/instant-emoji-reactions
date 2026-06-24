@@ -2,7 +2,7 @@
 Contributors: usamakhalid14
 Tags: emoji reactions, post reactions, ajax reactions, emoji feedback, reaction buttons
 Tested up to: 7.0
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPL-2.0+
 License URI: https://opensource.org/licenses/GPL-2.0
 Text Domain: instant-emoji-reactions
@@ -59,6 +59,9 @@ Add emoji reactions to posts, WooCommerce products, and custom post types, allow
 4. Customize emoji reactions and configure automatic placement via **Instant Emoji Reactions → Settings** in the WordPress dashboard.
 
 == Changelog ==
+
+= 1.3.1 =
+* Display Settings bug fixes
 
 = 1.3.0 =
 * Added automatic emoji reactions placement option with post type selection and before/after content positioning support.
