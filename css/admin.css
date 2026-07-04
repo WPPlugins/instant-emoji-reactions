@@ -195,19 +195,34 @@
     background: #000;
 }
 
-/* Analytics */
+/* Page header actions (Settings, Analytics, etc.) */
 
-.ier-admin-wrap--analytics .page-title-action {
+.ier-admin-wrap .ier-admin-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 4px;
+    position: relative;
+    top: -3px;
+    vertical-align: middle;
+}
+
+.ier-admin-wrap .ier-admin-header-actions .page-title-action {
     align-items: center;
     display: inline-flex;
     gap: 4px;
+    margin-left: 0;
+    top: 0;
+    vertical-align: middle;
 }
 
-.ier-admin-wrap--analytics .page-title-action .dashicons {
+.ier-admin-wrap .ier-admin-header-actions .page-title-action .dashicons {
     font-size: 16px;
     height: 16px;
     width: 16px;
 }
+
+/* Analytics */
 
 .ier-admin-wrap--analytics .ier-admin-section__header {
     display: flex;

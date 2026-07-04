@@ -3,7 +3,7 @@
 Plugin Name: Instant Emoji Reactions
 Plugin URI: https://profiles.wordpress.org/usamakhalid14/
 Description: Add emoji reactions to posts, WooCommerce products, and custom post types with built-in analytics for reaction trends and top-performing content.
-Version: 1.3.1
+Version: 1.4.0
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Usama Khalid
@@ -13,13 +13,61 @@ License URI: https://opensource.org/licenses/GPL-2.0
 Text Domain: instant-emoji-reactions
 */
 
-// Exit if accessed directly
-if (!defined('ABSPATH')) {
-    exit;
+if ( ! function_exists( 'instant_emoji_reactions_fs' ) ) {
+	/**
+	 * Freemius SDK helper (free wp.org plugin).
+	 *
+	 * @return Freemius
+	 */
+	function instant_emoji_reactions_fs() {
+		global $instant_emoji_reactions_fs;
+
+		if ( ! isset( $instant_emoji_reactions_fs ) ) {
+			require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
+
+			$instant_emoji_reactions_fs = fs_dynamic_init(
+				array(
+					'id'                  => '32816',
+					'slug'                => 'instant-emoji-reactions',
+					'premium_slug'        => 'instant-emoji-reactions-pro',
+					'type'                => 'plugin',
+					'public_key'          => 'pk_0cdc615551b9561667bee672d5d2c',
+					'is_premium'          => false,
+					'has_premium_version' => true,
+					'has_addons'          => false,
+					'has_paid_plans'      => true,
+					'is_org_compliant'    => true,
+					'parallel_activation' => array(
+						'enabled'                  => true,
+						'premium_version_basename' => 'instant-emoji-reactions-pro/instant-emoji-reactions-pro.php',
+					),
+					'menu'                => array(
+						'slug'       => 'instant-emoji-reaction-settings',
+						'first-path' => 'admin.php?page=instant-emoji-reaction-settings',
+						'contact'    => false,
+						'support'    => false,
+					),
+				)
+			);
+		}
+
+		return $instant_emoji_reactions_fs;
+	}
+
+	instant_emoji_reactions_fs();
+	do_action( 'instant_emoji_reactions_fs_loaded' );
 }
 
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+require_once plugin_dir_path( __FILE__ ) . 'includes/freemius-init.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/post-type-helpers.php';
+
 // Define plugin constants
-define('INSTANT_EMOJI_REACTIONS_VERSION', '1.3.1');
+define('INSTANT_EMOJI_REACTIONS_VERSION', '1.4.0');
 
 // Enqueue scripts for AJAX
 add_action('wp_enqueue_scripts', 'instant_emoji_reactions_enqueue_assets');
@@ -151,6 +199,10 @@ function instant_emoji_reactions_auto_append_content($content) {
         return $content;
     }
 
+    if (!instant_emoji_reactions_is_public_facing_post(get_queried_object_id())) {
+        return $content;
+    }
+
     $post_types = get_option('instant_emoji_reactions_auto_post_types', array('post'));
     if (!is_array($post_types) || empty($post_types)) {
         return $content;
@@ -259,7 +311,7 @@ function instant_emoji_reactions_menu() {
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'instant_emoji_reactions_add_action_links');
 function instant_emoji_reactions_add_action_links($links) {
     $settings_link = '<a href="admin.php?page=instant-emoji-reaction-settings">Settings</a>';
-    $rate_us_link = '<a href="https://wordpress.org/support/plugin/instant-emoji-reactions/reviews/#new-post" target="_blank" rel="noopener noreferrer">Rate Us</a>';
+    $rate_us_link  = '<a href="https://wordpress.org/support/plugin/instant-emoji-reactions/reviews/#new-post" target="_blank" rel="noopener noreferrer">Rate Us</a>';
 
     array_unshift($links, $rate_us_link, $settings_link);
 
@@ -481,31 +533,6 @@ function instant_emoji_reactions_auto_display_field_callback() {
 }
 
 /**
- * Post types excluded from automatic placement settings.
- *
- * @return array<int, string>
- */
-function instant_emoji_reactions_get_excluded_post_types() {
-    return array('attachment');
-}
-
-/**
- * Get all public post type objects for display settings.
- *
- * @return array<string, WP_Post_Type>
- */
-function instant_emoji_reactions_get_public_post_types() {
-    $post_types = get_post_types(array('public' => true), 'objects');
-    $excluded   = instant_emoji_reactions_get_excluded_post_types();
-
-    foreach ($excluded as $type) {
-        unset($post_types[$type]);
-    }
-
-    return $post_types;
-}
-
-/**
  * Render post type checkboxes for automatic placement.
  */
 function instant_emoji_reactions_auto_post_types_field_callback() {
@@ -545,7 +572,7 @@ function instant_emoji_reactions_auto_post_types_field_callback() {
             </div>
         <?php endif; ?>
         <p class="description">
-            <?php esc_html_e('Posts are selected by default when automatic display is enabled.', 'instant-emoji-reactions'); ?>
+            <?php esc_html_e('Only public-facing content types are listed. Builder templates, forms, and similar internal types are excluded.', 'instant-emoji-reactions'); ?>
         </p>
     </fieldset>
     <?php
@@ -611,7 +638,14 @@ function instant_emoji_reactions_settings_page() {
     ?>
     <div class="wrap ier-admin-wrap">
         <div class="ier-admin-header">
-            <h1><?php esc_html_e('Emoji Reactions Settings', 'instant-emoji-reactions'); ?></h1>
+            <h1 class="wp-heading-inline"><?php esc_html_e('Emoji Reactions Settings', 'instant-emoji-reactions'); ?></h1>
+            <span class="ier-admin-header-actions">
+                <a class="page-title-action" href="<?php echo esc_url( instant_emoji_reactions_get_upgrade_url() ); ?>">
+                    <span class="dashicons dashicons-awards" aria-hidden="true"></span>
+                    <?php esc_html_e('Upgrade to Pro', 'instant-emoji-reactions'); ?>
+                </a>
+            </span>
+            <hr class="wp-header-end">
             <p class="ier-admin-subtitle">
                 <?php esc_html_e('Configure your reaction emojis, automatic placement, and display options.', 'instant-emoji-reactions'); ?>
             </p>
@@ -828,13 +862,20 @@ function instant_emoji_reactions_analytics_page() {
     <div class="wrap ier-admin-wrap ier-admin-wrap--analytics">
         <div class="ier-admin-header">
             <h1 class="wp-heading-inline"><?php esc_html_e('Emoji Reactions Analytics', 'instant-emoji-reactions'); ?></h1>
-            <a href="https://wordpress.org/support/plugin/instant-emoji-reactions/reviews/#new-post"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="page-title-action">
-                <span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
-                <?php esc_html_e('Leave a Review', 'instant-emoji-reactions'); ?>
-            </a>
+            <span class="ier-admin-header-actions">
+                <a href="<?php echo esc_url( instant_emoji_reactions_get_upgrade_url() ); ?>"
+                    class="page-title-action">
+                    <span class="dashicons dashicons-awards" aria-hidden="true"></span>
+                    <?php esc_html_e('Upgrade to Pro', 'instant-emoji-reactions'); ?>
+                </a>
+                <a href="https://wordpress.org/support/plugin/instant-emoji-reactions/reviews/#new-post"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="page-title-action">
+                    <span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
+                    <?php esc_html_e('Leave a Review', 'instant-emoji-reactions'); ?>
+                </a>
+            </span>
             <hr class="wp-header-end">
             <p class="ier-admin-subtitle">
                 <?php esc_html_e('Track reaction totals and see which content performs best across your site.', 'instant-emoji-reactions'); ?>
@@ -867,6 +908,10 @@ function instant_emoji_reactions_analytics_page() {
                     <?php esc_html_e('Popular Items', 'instant-emoji-reactions'); ?>
                     <span class="ier-admin-badge"><?php esc_html_e('Limited to 15 items on Free plan', 'instant-emoji-reactions'); ?></span>
                 </h2>
+                <p>
+                    <?php esc_html_e('Upgrade to Pro for unlimited analytics, date filters, CSV export, and per-emoji breakdowns.', 'instant-emoji-reactions'); ?>
+                    <a href="<?php echo esc_url( instant_emoji_reactions_get_upgrade_url() ); ?>"><?php esc_html_e('View Pro plans', 'instant-emoji-reactions'); ?></a>
+                </p>
             </div>
             <div class="ier-admin-section__body">
                 <div class="ier-admin-table-wrap">

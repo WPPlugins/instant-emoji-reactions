@@ -2,7 +2,7 @@
 Contributors: usamakhalid14
 Tags: emoji reactions, post reactions, ajax reactions, emoji feedback, reaction buttons
 Tested up to: 7.0
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPL-2.0+
 License URI: https://opensource.org/licenses/GPL-2.0
 Text Domain: instant-emoji-reactions
@@ -51,6 +51,44 @@ Add emoji reactions to posts, WooCommerce products, and custom post types, allow
 * Compatible with modern WordPress themes and the latest WordPress versions
 * Mobile-friendly interface ensuring consistent experience on all screen sizes
 
+= Instant Emoji Reactions Pro =
+
+Need more control, performance, and reporting? **Instant Emoji Reactions Pro** extends the free plugin with advanced placement, reaction management, and analytics.
+
+Upgrade from your WordPress dashboard via **Instant Emoji Reactions → Pricing**, or use the **Upgrade** link on the Plugins screen. Your existing free reaction data can migrate automatically when you activate Pro.
+
+= Pro Features =
+
+**Data & storage**
+* Dedicated custom database table for faster, scalable reaction storage
+* Stable emoji IDs for consistent reporting and upgrades
+* One-click migration from free plugin data
+* Optional clean uninstall to remove plugin data when needed
+
+**Display & placement**
+* Gutenberg block for drag-and-drop placement in the Block Editor
+* Automatic placement before/after content and on WooCommerce product pages
+* Public-facing post types only (builder templates, forms, and internal types excluded)
+* Enhanced shortcode options for layout, style, and emoji selection
+* Per-post overrides to hide reactions or use custom emojis
+
+**Reaction controls**
+* Toggle off a reaction by clicking the same emoji again
+* Flexible emoji manager with presets, labels, and slot controls
+* Choose how many emojis to show and which ones are available
+* Logged-in only or guest-friendly reaction modes
+* IP and cookie deduplication to reduce guest vote spam
+
+**Analytics & reporting**
+* Unlimited analytics rows
+* Date range filters and per-emoji breakdown charts
+* CSV export for deeper analysis
+* Optional display of who reacted (logged-in users)
+
+**Integrations**
+* BuddyPress activity reactions
+* WooCommerce product support with improved placement options
+
 == Installation ==
 
 1. Upload the `instant-emoji-reactions` folder to the `/wp-content/plugins/` directory.
@@ -59,6 +97,12 @@ Add emoji reactions to posts, WooCommerce products, and custom post types, allow
 4. Customize emoji reactions and configure automatic placement via **Instant Emoji Reactions → Settings** in the WordPress dashboard.
 
 == Changelog ==
+
+= 1.4.0 =
+* Added Freemius integration for upgrading to Instant Emoji Reactions Pro.
+* Added in-plugin upgrade prompts on the Settings and Analytics pages.
+* Added a branded Pricing page for Pro plans.
+* Minor bug fixes.
 
 = 1.3.1 =
 * Display Settings bug fixes
@@ -152,7 +196,11 @@ Yes. The built-in analytics are lightweight and designed to give you quick insig
 
 = Is advanced analytics available in a premium version? =
 
-The free plugin includes lightweight analytics for basic reporting. If you need deeper reports, advanced charts, filters, or more detailed performance insights, a premium version can provide those enhanced analytics features.
+Yes. **Instant Emoji Reactions Pro** includes unlimited analytics, date filters, per-emoji breakdown charts, and CSV export. See the **Instant Emoji Reactions Pro** section above for the full list of Pro features, or open **Instant Emoji Reactions → Pricing** in your admin to view plans.
+
+= How do I upgrade to Instant Emoji Reactions Pro? =
+
+Open **Instant Emoji Reactions → Pricing** in your WordPress admin, or click **Upgrade** on the Plugins screen. After purchase, install and activate Pro, then enter your license key. The free plugin will deactivate automatically, and your existing reaction data can migrate to Pro.
 
 == Screenshots ==
 
@@ -163,6 +211,9 @@ The free plugin includes lightweight analytics for basic reporting. If you need 
 5. Screenshot 5: Plugin analytics page in the WordPress dashboard.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+* Adds Freemius upgrade path to Instant Emoji Reactions Pro with in-plugin pricing and upgrade links.
 
 = 1.0.0 =
 * Initial release of the Instant Emoji Reactions plugin.
