@@ -3,7 +3,7 @@
 Plugin Name: Instant Emoji Reactions
 Plugin URI: https://profiles.wordpress.org/usamakhalid14/
 Description: Add emoji reactions to posts, WooCommerce products, and custom post types with built-in analytics for reaction trends and top-performing content.
-Version: 1.4.0
+Version: 1.4.1
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Usama Khalid
@@ -37,6 +37,8 @@ if ( ! function_exists( 'instant_emoji_reactions_fs' ) ) {
 					'has_addons'          => false,
 					'has_paid_plans'      => true,
 					'is_org_compliant'    => true,
+					// Skip the Allow/Skip opt-in screen; keep pricing, checkout, and upgrades.
+					'anonymous_mode'      => true,
 					'parallel_activation' => array(
 						'enabled'                  => true,
 						'premium_version_basename' => 'instant-emoji-reactions-pro/instant-emoji-reactions-pro.php',
@@ -67,7 +69,7 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/freemius-init.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/post-type-helpers.php';
 
 // Define plugin constants
-define('INSTANT_EMOJI_REACTIONS_VERSION', '1.4.0');
+define('INSTANT_EMOJI_REACTIONS_VERSION', '1.4.1');
 
 // Enqueue scripts for AJAX
 add_action('wp_enqueue_scripts', 'instant_emoji_reactions_enqueue_assets');
@@ -232,6 +234,72 @@ add_filter('the_content', 'instant_emoji_reactions_auto_append_content', 99);
 // AJAX handler to store emoji reaction
 add_action('wp_ajax_store_instant_emoji_reaction', 'instant_emoji_reactions_store_reaction');
 add_action('wp_ajax_nopriv_store_instant_emoji_reaction', 'instant_emoji_reactions_store_reaction');
+
+// Fresh reaction state for cached pages (counts, user vote, nonce).
+add_action('wp_ajax_get_instant_emoji_reactions_state', 'instant_emoji_reactions_get_state');
+add_action('wp_ajax_nopriv_get_instant_emoji_reactions_state', 'instant_emoji_reactions_get_state');
+
+/**
+ * Return live reaction counts / user vote / fresh nonce after page load.
+ *
+ * Read-only and intentionally nonce-free: pages served from a static cache
+ * may carry an expired nonce, so this endpoint also returns a fresh one
+ * for subsequent reaction submissions.
+ */
+function instant_emoji_reactions_get_state() {
+    $raw_ids = isset($_POST['post_ids']) ? sanitize_text_field(wp_unslash($_POST['post_ids'])) : '';
+    $ids     = array_filter(array_map('absint', explode(',', $raw_ids)));
+    $ids     = array_slice(array_unique($ids), 0, 20);
+
+    if (empty($ids)) {
+        wp_send_json_error('Invalid request.');
+        return;
+    }
+
+    $user_id = is_user_logged_in()
+        ? get_current_user_id()
+        : (isset($_COOKIE['guest_id']) ? sanitize_text_field(wp_unslash($_COOKIE['guest_id'])) : instant_emoji_reactions_generate_guest_id());
+
+    $reactions = get_option('instant_emoji_reactions', ['😀', '😍', '😢', '😡', '👍', '👎']);
+    $items     = [];
+
+    foreach ($ids as $post_id) {
+        if (!$post_id || !get_post($post_id)) {
+            continue;
+        }
+
+        $reaction_meta = get_post_meta($post_id, '_emoji_reactions', true);
+        if (!is_array($reaction_meta)) {
+            $reaction_meta = [];
+        }
+
+        $reaction_counts = [];
+        foreach ($reactions as $index => $emoji) {
+            $reaction_counts[$index + 1] = 0;
+        }
+
+        foreach ($reaction_meta as $user => $reaction_id) {
+            if (isset($reaction_counts[$reaction_id])) {
+                $reaction_counts[$reaction_id]++;
+            }
+        }
+
+        $user_reaction = isset($reaction_meta[$user_id]) ? (int) $reaction_meta[$user_id] : null;
+        if ($user_reaction && !isset($reaction_counts[$user_reaction])) {
+            $user_reaction = null;
+        }
+
+        $items[$post_id] = [
+            'user_reaction'   => $user_reaction,
+            'reaction_counts' => $reaction_counts,
+        ];
+    }
+
+    wp_send_json_success([
+        'items' => $items,
+        'nonce' => wp_create_nonce('instant_emoji_reaction_nonce'),
+    ]);
+}
 
 function instant_emoji_reactions_store_reaction() {
     // Verify the nonce
@@ -806,15 +874,25 @@ function instant_emoji_reactions_write_review_notice() {
     <?php
 }
 
-// Enqueue script and admin styles for dismissing the notice
+// Enqueue script and admin styles for dismissing notices / plugin admin pages
 add_action('admin_enqueue_scripts', 'instant_emoji_reactions_admin_enqueue');
-function instant_emoji_reactions_admin_enqueue() {
-    if (!instant_emoji_reactions_is_allowed_notice_page()) {
+function instant_emoji_reactions_admin_enqueue($hook = '') {
+    $is_plugin_page = instant_emoji_reactions_is_allowed_notice_page();
+    $is_offer_page  = function_exists('instant_emoji_reactions_is_offer_notice_page')
+        ? instant_emoji_reactions_is_offer_notice_page($hook)
+        : false;
+
+    if (!$is_plugin_page && !$is_offer_page) {
         return;
     }
 
     wp_enqueue_style('dashicons');
-    wp_enqueue_style('instant-emoji-reactions-admin-pages', plugin_dir_url(__FILE__) . 'css/admin.css', array('dashicons'), INSTANT_EMOJI_REACTIONS_VERSION);
+
+    // Full admin page styles only on plugin Settings / Analytics.
+    if ($is_plugin_page) {
+        wp_enqueue_style('instant-emoji-reactions-admin-pages', plugin_dir_url(__FILE__) . 'css/admin.css', array('dashicons'), INSTANT_EMOJI_REACTIONS_VERSION);
+    }
+
     wp_enqueue_style('instant-emoji-reactions-admin', plugin_dir_url(__FILE__) . 'css/admin-notice.css', [], INSTANT_EMOJI_REACTIONS_VERSION);
     wp_enqueue_script('instant-emoji-reactions-admin', plugin_dir_url(__FILE__) . 'js/admin-notice.js', ['jquery'], INSTANT_EMOJI_REACTIONS_VERSION, true);
     wp_localize_script('instant-emoji-reactions-admin', 'instantEmojiAdmin', [
@@ -823,7 +901,7 @@ function instant_emoji_reactions_admin_enqueue() {
     ]);
 }
 
-// AJAX handler to dismiss the review notice
+// AJAX handler to dismiss admin notices (review / limited-time offer)
 add_action('wp_ajax_dismiss_instant_emoji_reactions_notice', 'instant_emoji_reactions_dismiss_notice');
 function instant_emoji_reactions_dismiss_notice() {
     // Verify nonce
@@ -832,8 +910,19 @@ function instant_emoji_reactions_dismiss_notice() {
         return;
     }
 
-    // Store the dismissal timestamp in user meta
-    update_user_meta(get_current_user_id(), 'instant_emoji_reactions_review_notice_dismissed', time());
+    $notice = isset($_POST['notice']) ? sanitize_key(wp_unslash($_POST['notice'])) : 'review';
+    $meta_keys = array(
+        'review' => 'instant_emoji_reactions_review_notice_dismissed',
+        'offer'  => 'instant_emoji_reactions_offer_notice_dismissed',
+    );
+
+    if (!isset($meta_keys[$notice])) {
+        wp_send_json_error('Invalid notice');
+        return;
+    }
+
+    // Store the dismissal timestamp in user meta (notice reappears after the cool-down).
+    update_user_meta(get_current_user_id(), $meta_keys[$notice], time());
     wp_send_json_success('Notice dismissed');
 }
 

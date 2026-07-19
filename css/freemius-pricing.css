@@ -3,6 +3,194 @@
  * Applied via the pricing/css_path filter. Targets Freemius design tokens only.
  */
 
+/* --------------------------------------------------------------------------
+ * Launch offer promo (above Freemius cards)
+ * -------------------------------------------------------------------------- */
+
+.ier-fs-promo {
+	--ier-accent: #f20021;
+	--ier-dark: #1a1a1a;
+	--ier-gold: #f2cc3c;
+	--ier-gold-soft: #fff8e0;
+	--ier-gold-border: #e6c035;
+	--ier-surface: #fffbf5;
+	margin: 12px 10px 16px 0;
+	max-width: none;
+}
+
+.ier-fs-offer-bar {
+	background: linear-gradient(90deg, #1a1a1a 0%, #f20021 50%, #1a1a1a 100%);
+	color: #fff;
+	padding: 12px 16px;
+	border-radius: 12px;
+	box-shadow: 0 4px 18px rgba(26, 26, 26, 0.28);
+	margin-bottom: 16px;
+}
+
+.ier-fs-offer-bar-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px 18px;
+}
+
+.ier-fs-offer-text {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: #fff;
+}
+
+.ier-fs-coupon-code {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(255, 255, 255, 0.16);
+	border: 1px dashed rgba(255, 255, 255, 0.7);
+	border-radius: 8px;
+	padding: 5px 12px;
+	font-family: Consolas, "Segoe UI", monospace;
+	font-weight: 700;
+	font-size: 14px;
+	letter-spacing: 0.5px;
+	color: #fff;
+	white-space: nowrap;
+}
+
+.ier-fs-coupon-code--dark {
+	background: #1a1a1a;
+	border-color: var(--ier-gold);
+	color: var(--ier-gold);
+}
+
+.ier-fs-countdown {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.ier-fs-cd-unit {
+	background: rgba(0, 0, 0, 0.22);
+	border-radius: 8px;
+	min-width: 48px;
+	padding: 5px 6px 4px;
+	text-align: center;
+}
+
+.ier-fs-cd-num {
+	display: block;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.15;
+	color: #fff;
+	font-variant-numeric: tabular-nums;
+}
+
+.ier-fs-cd-label {
+	display: block;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+	color: rgba(255, 255, 255, 0.75);
+	margin-top: 1px;
+}
+
+.ier-fs-cd-sep {
+	font-weight: 700;
+	opacity: 0.7;
+	margin-bottom: 10px;
+	color: #fff;
+}
+
+.ier-fs-offer-banner {
+	background: linear-gradient(135deg, var(--ier-gold-soft) 0%, #fff 100%);
+	border: 1px solid var(--ier-gold-border);
+	border-radius: 14px;
+	padding: 22px 24px;
+	text-align: center;
+	margin-bottom: 18px;
+}
+
+.ier-fs-offer-banner h2 {
+	font-size: 20px;
+	font-weight: 800;
+	color: var(--ier-dark);
+	margin: 0 0 8px;
+	padding: 0;
+}
+
+.ier-fs-offer-banner p {
+	font-size: 14px;
+	color: #4a4030;
+	margin: 0 0 14px;
+	line-height: 1.5;
+}
+
+.ier-fs-offer-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 12px 18px;
+}
+
+.ier-fs-promo-note {
+	text-align: center;
+	color: #7a6f52;
+	font-size: 13px;
+	margin: 0 0 8px;
+	line-height: 1.45;
+}
+
+/* Inline sale decoration on Freemius package prices (when DOM matches). */
+.ier-fs-inline-sale {
+	text-align: center;
+	margin: 4px 0 8px;
+}
+
+.ier-fs-inline-badge {
+	display: inline-block;
+	background: #fff8e0;
+	border: 1px solid #e6c035;
+	color: #1a1a1a;
+	font-size: 11px;
+	font-weight: 700;
+	padding: 3px 9px;
+	border-radius: 999px;
+	margin-bottom: 6px;
+}
+
+.ier-fs-inline-was {
+	font-size: 14px;
+	color: #a0a8b0;
+	text-decoration: line-through;
+	line-height: 1.3;
+}
+
+.ier-fs-inline-now {
+	font-size: 28px;
+	font-weight: 800;
+	color: #f20021;
+	line-height: 1.2;
+}
+
+@media (max-width: 782px) {
+	.ier-fs-promo {
+		margin-right: 0;
+	}
+
+	.ier-fs-offer-bar-inner {
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.ier-fs-offer-banner {
+		padding: 18px 14px;
+	}
+}
+
 #fs_pricing.wrap,
 #fs_pricing.fs-section {
 	margin: 12px 10px 24px 0;

@@ -2,7 +2,7 @@
 Contributors: usamakhalid14
 Tags: emoji reactions, post reactions, ajax reactions, emoji feedback, reaction buttons
 Tested up to: 7.0
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPL-2.0+
 License URI: https://opensource.org/licenses/GPL-2.0
 Text Domain: instant-emoji-reactions
@@ -57,6 +57,8 @@ Need more control, performance, and reporting? **Instant Emoji Reactions Pro** e
 
 Upgrade from your WordPress dashboard via **Instant Emoji Reactions → Pricing**, or use the **Upgrade** link on the Plugins screen. Your existing free reaction data can migrate automatically when you activate Pro.
 
+For full Pro details, screenshots, pricing, and feature comparison, visit the [Instant Emoji Reactions Pro page](https://usamakhalid847.github.io/portfolio/project-instant-emoji-reactions-pro.html).
+
 = Pro Features =
 
 **Data & storage**
@@ -97,6 +99,10 @@ Upgrade from your WordPress dashboard via **Instant Emoji Reactions → Pricing*
 4. Customize emoji reactions and configure automatic placement via **Instant Emoji Reactions → Settings** in the WordPress dashboard.
 
 == Changelog ==
+
+= 1.4.1 =
+* Fixed: reaction counts and user vote status now refresh via AJAX after page load, so visitors always see up-to-date reactions even when a page caching plugin is active.
+* Fixed: expired security tokens on cached pages no longer block reactions — a fresh token is fetched automatically on page load.
 
 = 1.4.0 =
 * Added Freemius integration for upgrading to Instant Emoji Reactions Pro.
@@ -211,6 +217,9 @@ Open **Instant Emoji Reactions → Pricing** in your WordPress admin, or click *
 5. Screenshot 5: Plugin analytics page in the WordPress dashboard.
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+* Resolves page-cache conflicts by refreshing reaction counts and security tokens via AJAX after page load.
 
 = 1.4.0 =
 * Adds Freemius upgrade path to Instant Emoji Reactions Pro with in-plugin pricing and upgrade links.

@@ -31,20 +31,31 @@ $instant_emoji_reactions_fs->add_filter(
 	}
 );
 
+require_once plugin_dir_path( __FILE__ ) . 'freemius-pricing-promo.php';
+
+$instant_emoji_reactions_fs->add_filter( 'templates/pricing.php', 'instant_emoji_reactions_fs_pricing_template' );
+$instant_emoji_reactions_fs->add_filter( 'checkout/parameters', 'instant_emoji_reactions_fs_checkout_parameters' );
+
 /**
  * Pricing / upgrade URL for in-plugin CTAs.
  *
  * @return string
  */
 function instant_emoji_reactions_get_upgrade_url() {
+	$url = admin_url( 'admin.php?page=instant-emoji-reaction-settings-pricing' );
+
 	if ( function_exists( 'instant_emoji_reactions_fs' ) ) {
 		$fs = instant_emoji_reactions_fs();
 		if ( $fs && method_exists( $fs, 'pricing_url' ) ) {
-			return $fs->pricing_url();
+			$url = $fs->pricing_url();
 		}
 	}
 
-	return admin_url( 'admin.php?page=instant-emoji-reaction-settings-pricing' );
+	if ( defined( 'IER_FS_PROMO_COUPON' ) ) {
+		$url = add_query_arg( 'coupon', IER_FS_PROMO_COUPON, $url );
+	}
+
+	return $url;
 }
 
 /**
