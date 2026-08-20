@@ -33,6 +33,24 @@
     gap: 14px 20px;
 }
 
+.instant-emoji-reactions-notice.ier-offer-notice .ier-offer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.instant-emoji-reactions-notice.ier-offer-notice .ier-offer-plugin-title {
+    display: block;
+    color: #1a1a1a;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+}
+
 .instant-emoji-reactions-notice.ier-offer-notice .ier-offer-badge {
     display: inline-flex;
     align-items: center;
@@ -164,6 +182,21 @@
     padding: 18px 18px 16px;
 }
 
+.ier-offer-dashboard-widget__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-bottom: 12px;
+}
+
+.ier-offer-dashboard-widget .ier-offer-plugin-title {
+    color: #1a1a1a;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
 .ier-offer-dashboard-widget__badge {
     display: inline-flex;
     align-items: center;
@@ -175,7 +208,6 @@
     text-transform: uppercase;
     padding: 6px 12px;
     border-radius: 999px;
-    margin-bottom: 12px;
 }
 
 .ier-offer-dashboard-widget__lead {

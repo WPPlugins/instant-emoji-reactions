@@ -187,7 +187,7 @@ function instant_emoji_reactions_fs_pricing_promo_assets( $hook ) {
 	}
 
 	$base = plugin_dir_url( dirname( __FILE__ ) );
-	$ver  = defined( 'INSTANT_EMOJI_REACTIONS_VERSION' ) ? INSTANT_EMOJI_REACTIONS_VERSION : '1.4.1';
+	$ver  = defined( 'INSTANT_EMOJI_REACTIONS_VERSION' ) ? INSTANT_EMOJI_REACTIONS_VERSION : '1.4.2';
 
 	// Ensure promo styles load even if Freemius enqueues its CSS later/earlier.
 	wp_enqueue_style(
@@ -326,15 +326,18 @@ function instant_emoji_reactions_offer_admin_notice() {
 	?>
 	<div class="notice is-dismissible instant-emoji-reactions-notice ier-offer-notice" data-notice="offer">
 		<div class="ier-offer-notice-inner">
-			<span class="ier-offer-badge">
-				<?php
-				printf(
-					/* translators: %s: discount percentage */
-					esc_html__( 'Limited-Time: %s%% OFF', 'instant-emoji-reactions' ),
-					esc_html( (string) $percent )
-				);
-				?>
-			</span>
+			<div class="ier-offer-brand">
+				<span class="ier-offer-plugin-title"><?php esc_html_e( 'Instant Emoji Reactions', 'instant-emoji-reactions' ); ?></span>
+				<span class="ier-offer-badge">
+					<?php
+					printf(
+						/* translators: %s: discount percentage */
+						esc_html__( 'Limited-Time: %s%% OFF', 'instant-emoji-reactions' ),
+						esc_html( (string) $percent )
+					);
+					?>
+				</span>
+			</div>
 			<div class="ier-offer-copy">
 				<p style="margin:0;">
 					<?php
@@ -425,14 +428,17 @@ function instant_emoji_reactions_render_offer_dashboard_widget() {
 		: admin_url( 'admin.php?page=instant-emoji-reaction-settings-pricing' );
 	?>
 	<div class="ier-offer-dashboard-widget">
-		<div class="ier-offer-dashboard-widget__badge">
-			<?php
-			printf(
-				/* translators: %s: discount percentage */
-				esc_html__( 'Limited-Time: %s%% OFF', 'instant-emoji-reactions' ),
-				esc_html( (string) $percent )
-			);
-			?>
+		<div class="ier-offer-dashboard-widget__header">
+			<span class="ier-offer-plugin-title"><?php esc_html_e( 'Instant Emoji Reactions', 'instant-emoji-reactions' ); ?></span>
+			<span class="ier-offer-dashboard-widget__badge">
+				<?php
+				printf(
+					/* translators: %s: discount percentage */
+					esc_html__( 'Limited-Time: %s%% OFF', 'instant-emoji-reactions' ),
+					esc_html( (string) $percent )
+				);
+				?>
+			</span>
 		</div>
 
 		<p class="ier-offer-dashboard-widget__lead">

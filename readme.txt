@@ -1,8 +1,8 @@
 === Instant Emoji Reactions ===
 Contributors: usamakhalid14
 Tags: emoji reactions, post reactions, ajax reactions, emoji feedback, reaction buttons
-Tested up to: 7.0
-Stable tag: 1.4.1
+Tested up to: 7.1
+Stable tag: 1.4.2
 License: GPL-2.0+
 License URI: https://opensource.org/licenses/GPL-2.0
 Text Domain: instant-emoji-reactions
@@ -11,7 +11,7 @@ Add emoji reactions to posts, WooCommerce products, and custom post types with b
 
 == Description ==
 
-Add emoji reactions to posts, WooCommerce products, and custom post types, allowing both logged-in and guest users to express their feelings. This plugin enables users to engage with your content using fun and expressive emojis such as Agree, Disagree, Angry, Love, and Laugh. Reactions are stored for each post or product, providing valuable feedback and interaction metrics, and the admin analytics page helps you review top reactions and recent activity. Perfect for blogs, storefronts, and community-driven websites!
+Add emoji reactions to posts, WooCommerce products, and custom post types, allowing both logged-in and guest users to express their feelings. Instant Emoji Reactions is a lightweight emoji wordpress plugin that lets visitors engage with your content using fun and expressive emojis such as Agree, Disagree, Angry, Love, and Laugh. Reactions are stored for each post or product, providing valuable feedback and interaction metrics, and the admin analytics page helps you review top reactions and recent activity. Whether you need an emoji plugin for wordpress, an emoji reactions plugin wordpress, or the best emoji plugin for wordpress for simple, fast engagement, this plugin delivers reliable, cache-safe AJAX reactions and easy admin analytics. Perfect for blogs, storefronts, and community-driven websites!
 
 = Core Capabilities =
 
@@ -99,6 +99,9 @@ For full Pro details, screenshots, pricing, and feature comparison, visit the [I
 4. Customize emoji reactions and configure automatic placement via **Instant Emoji Reactions → Settings** in the WordPress dashboard.
 
 == Changelog ==
+
+= 1.4.2 =
+* Content copy update in plugin.
 
 = 1.4.1 =
 * Fixed: reaction counts and user vote status now refresh via AJAX after page load, so visitors always see up-to-date reactions even when a page caching plugin is active.
@@ -217,6 +220,9 @@ Open **Instant Emoji Reactions → Pricing** in your WordPress admin, or click *
 5. Screenshot 5: Plugin analytics page in the WordPress dashboard.
 
 == Upgrade Notice ==
+
+= 1.4.2 =
+* Content copy update in plugin.
 
 = 1.4.1 =
 * Resolves page-cache conflicts by refreshing reaction counts and security tokens via AJAX after page load.
