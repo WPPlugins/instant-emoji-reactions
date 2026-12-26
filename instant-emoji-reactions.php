@@ -3,11 +3,11 @@
 Plugin Name: Instant Emoji Reactions
 Plugin URI: https://profiles.wordpress.org/usamakhalid14/
 Description: Add emoji reactions to posts, WooCommerce products, and custom post types with built-in analytics for reaction trends and top-performing content.
-Version: 1.4.2
+Version: 1.4.3
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Usama Khalid
-Author URI: https://www.linkedin.com/in/usama-khalid-84677720b/
+Author URI: https://usamatechsolutions.com/
 License: GPL-2.0+
 License URI: https://opensource.org/licenses/GPL-2.0
 Text Domain: instant-emoji-reactions
@@ -69,7 +69,7 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/freemius-init.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/post-type-helpers.php';
 
 // Define plugin constants
-define('INSTANT_EMOJI_REACTIONS_VERSION', '1.4.2');
+define('INSTANT_EMOJI_REACTIONS_VERSION', '1.4.3');
 
 // Enqueue scripts for AJAX
 add_action('wp_enqueue_scripts', 'instant_emoji_reactions_enqueue_assets');

@@ -187,7 +187,7 @@ function instant_emoji_reactions_fs_pricing_promo_assets( $hook ) {
 	}
 
 	$base = plugin_dir_url( dirname( __FILE__ ) );
-	$ver  = defined( 'INSTANT_EMOJI_REACTIONS_VERSION' ) ? INSTANT_EMOJI_REACTIONS_VERSION : '1.4.2';
+	$ver  = defined( 'INSTANT_EMOJI_REACTIONS_VERSION' ) ? INSTANT_EMOJI_REACTIONS_VERSION : '1.4.3';
 
 	// Ensure promo styles load even if Freemius enqueues its CSS later/earlier.
 	wp_enqueue_style(

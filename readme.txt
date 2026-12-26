@@ -1,8 +1,8 @@
 === Instant Emoji Reactions ===
 Contributors: usamakhalid14
 Tags: emoji reactions, post reactions, ajax reactions, emoji feedback, reaction buttons
-Tested up to: 7.1
-Stable tag: 1.4.2
+Tested up to: 7.2
+Stable tag: 1.4.3
 License: GPL-2.0+
 License URI: https://opensource.org/licenses/GPL-2.0
 Text Domain: instant-emoji-reactions
@@ -57,7 +57,7 @@ Need more control, performance, and reporting? **Instant Emoji Reactions Pro** e
 
 Upgrade from your WordPress dashboard via **Instant Emoji Reactions → Pricing**, or use the **Upgrade** link on the Plugins screen. Your existing free reaction data can migrate automatically when you activate Pro.
 
-For full Pro details, screenshots, pricing, and feature comparison, visit the [Instant Emoji Reactions Pro page](https://usamakhalid847.github.io/portfolio/project-instant-emoji-reactions-pro.html).
+For full Pro details, screenshots, pricing, and feature comparison, visit the [Instant Emoji Reactions Pro page](https://usamatechsolutions.com/portfolio/instant-emoji-reactions-pro/).
 
 = Pro Features =
 
@@ -99,6 +99,9 @@ For full Pro details, screenshots, pricing, and feature comparison, visit the [I
 4. Customize emoji reactions and configure automatic placement via **Instant Emoji Reactions → Settings** in the WordPress dashboard.
 
 == Changelog ==
+
+= 1.4.3 =
+* Updated plugin version to 1.4.3.
 
 = 1.4.2 =
 * Content copy update in plugin.
@@ -220,6 +223,9 @@ Open **Instant Emoji Reactions → Pricing** in your WordPress admin, or click *
 5. Screenshot 5: Plugin analytics page in the WordPress dashboard.
 
 == Upgrade Notice ==
+
+= 1.4.3 =
+* Updated plugin version to 1.4.3.
 
 = 1.4.2 =
 * Content copy update in plugin.
